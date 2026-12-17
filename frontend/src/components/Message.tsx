@@ -1,4 +1,5 @@
 import Markdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 import { formatTokens } from "../tokens";
 import type { ChatEvent, ChatMessage } from "../types";
@@ -74,7 +75,11 @@ function EventView({ event, next, role, isAnswering }: EventViewProps) {
       return role === "user" ? (
         <p className="user-text">{event.data}</p>
       ) : (
-        <Markdown disallowedElements={["img"]} components={markdownComponents}>
+        <Markdown
+          remarkPlugins={[remarkGfm]}
+          disallowedElements={["img"]}
+          components={markdownComponents}
+        >
           {event.data}
         </Markdown>
       );

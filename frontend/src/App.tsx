@@ -20,7 +20,7 @@ export function App() {
   const [isOffline, setIsOffline] = useState(false);
   const chat = useChat(refresh);
 
-  const isBusy = chat.isAnswering || model === "";
+  const isBusy = chat.isAnswering || chat.isLoading || model === "";
   const isSaved = conversations.some(({ id }) => id === chat.conversationId);
 
   async function runRequest(action: () => Promise<void>) {
@@ -116,7 +116,10 @@ export function App() {
 
         <div className="messages">
           <div className="messages-column">
-            {chat.messages.length === 0 && (
+            {chat.isLoading && (
+              <div className="spinner" role="status" aria-label="Loading chat" />
+            )}
+            {!chat.isLoading && chat.messages.length === 0 && (
               <section className="welcome">
                 <h2>Tell me what you have and I’ll cook something with it.</h2>
                 {SUGGESTIONS.map((suggestion) => (
@@ -131,13 +134,14 @@ export function App() {
                 ))}
               </section>
             )}
-            {chat.messages.map((message, index) => (
-              <Message
-                key={index}
-                message={message}
-                isAnswering={chat.isAnswering && index === chat.messages.length - 1}
-              />
-            ))}
+            {!chat.isLoading &&
+              chat.messages.map((message, index) => (
+                <Message
+                  key={index}
+                  message={message}
+                  isAnswering={chat.isAnswering && index === chat.messages.length - 1}
+                />
+              ))}
           </div>
         </div>
 

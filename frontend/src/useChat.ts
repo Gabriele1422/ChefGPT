@@ -28,6 +28,7 @@ export function useChat(onInventoryChange: () => void) {
   const [conversationId, setConversationId] = useState<string>(() => crypto.randomUUID());
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isAnswering, setIsAnswering] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   async function send(text: string, model: string, photo?: string) {
     setMessages((current) => [
@@ -60,9 +61,22 @@ export function useChat(onInventoryChange: () => void) {
   }
 
   async function openConversation(id: string) {
-    setMessages(await getConversation(id));
-    setConversationId(id);
+    setIsLoading(true);
+    try {
+      setMessages(await getConversation(id));
+      setConversationId(id);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
-  return { conversationId, messages, isAnswering, send, startConversation, openConversation };
+  return {
+    conversationId,
+    messages,
+    isAnswering,
+    isLoading,
+    send,
+    startConversation,
+    openConversation,
+  };
 }

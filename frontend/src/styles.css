@@ -303,6 +303,17 @@ select {
   padding: 1rem 0 2rem;
 }
 
+.spinner {
+  align-self: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: 14vh;
+  border: 0.25rem solid var(--enamel-pale);
+  border-top-color: var(--enamel-dark);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
 .welcome {
   display: flex;
   flex-wrap: wrap;
@@ -350,6 +361,25 @@ select {
 .message h3 {
   margin: 0;
   font: 700 1.25rem/1.3 var(--display);
+}
+
+.message table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: break-word;
+}
+
+.message th,
+.message td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--glass);
+  text-align: left;
+  vertical-align: top;
+}
+
+.message th {
+  background: var(--enamel-pale);
+  font: 600 1rem/1.3 var(--display);
 }
 
 .message a {
@@ -476,6 +506,12 @@ select {
   from {
     transform: translateY(-0.75rem);
     opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
