@@ -1,0 +1,20 @@
+version: "3"
+
+tasks:
+  install:
+    desc: Install the dependencies
+    cmd: uv sync
+
+  run:
+    desc: Start the API on http://localhost:8000
+    cmd: uv run uvicorn src.main:app --reload --port 8000
+
+  test:
+    desc: Run the tests
+    cmd: uv run pytest
+
+  lint:
+    desc: Check and format the code
+    cmds:
+      - uv run ruff check --fix .
+      - uv run ruff format .

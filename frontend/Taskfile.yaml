@@ -1,0 +1,14 @@
+version: "3"
+
+tasks:
+  install:
+    desc: Install the dependencies
+    cmd: npm install
+
+  run:
+    desc: Start the web app on http://localhost:5173
+    cmd: npm run dev
+
+  build:
+    desc: Check the types and build for production
+    cmd: npm run build
