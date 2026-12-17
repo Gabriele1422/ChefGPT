@@ -1,7 +1,7 @@
 import logging
 from collections.abc import AsyncIterator
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 
 from src.api.dependencies import ChatRequestDep, ChatServiceDep
 from src.schemas.chat import ChatEvent, ChatMessage, ConversationSummary
@@ -26,17 +26,6 @@ def get_chats(chat_service: ChatServiceDep) -> list[ConversationSummary]:
 @chat_router.get("/history/{conversation_id}")
 def get_chat(conversation_id: str, chat_service: ChatServiceDep) -> list[ChatMessage]:
     return chat_service.read_conversation(conversation_id)
-
-
-@chat_router.post("/chat")
-async def chat(request: ChatRequestDep, chat_service: ChatServiceDep) -> ChatMessage:
-    try:
-        async for _ in chat_service.stream(request):
-            pass
-    except Exception as error:
-        logger.exception("Chat failed")
-        raise HTTPException(502, ERROR_MESSAGE) from error
-    return chat_service.read_conversation(request.conversation_id)[-1]
 
 
 @chat_router.post("/chat/stream")

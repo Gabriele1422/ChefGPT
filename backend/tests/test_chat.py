@@ -8,9 +8,9 @@ COOK_FRITTERS = call(
 )
 
 
-def send(client, message="Hello", path="/chat/stream", **extra):
+def send(client, message="Hello", **extra):
     body = {"conversation_id": "c1", "message": message, "model": "fake-model"}
-    return client.post(path, json=body | extra)
+    return client.post("/chat/stream", json=body | extra)
 
 
 def stream(client, message="Hello", **extra) -> list[dict]:
@@ -101,17 +101,6 @@ def test_conversations_are_separate(client, llm):
         {"id": "c1", "title": "First"},
         {"id": "c2", "title": "Second"},
     ]
-
-
-def test_chat_without_streaming_returns_the_whole_answer(client, llm):
-    llm.answers = [answer("Hi")]
-    assert send(client, path="/chat").json() == {
-        "role": "assistant",
-        "events": [
-            {"type": "text", "data": "Hi"},
-            {"type": "usage", "data": {"input": 10, "output": 5}},
-        ],
-    }
 
 
 def test_a_failed_answer_sends_an_error_and_leaves_the_history_clean(client):
